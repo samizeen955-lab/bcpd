@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BCPD — Officers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Orbitron:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#4cc3ff;
+  --glass:rgba(8,16,28,.65);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Inter,system-ui;
+  background:
+    linear-gradient(rgba(5,10,20,.88),rgba(5,10,20,.92)),
+    url("assets/images/officers-bg.jpg") center/cover fixed;
+  color:#e8f4ff;
+}
+
+/* SCANLINES */
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.03),
+    rgba(255,255,255,.03) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events:none;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;justify-content:center;
+  gap:40px;
+  padding:18px;
+  background:rgba(5,10,20,.55);
+  backdrop-filter:blur(10px);
+  z-index:10;
+}
+nav a{
+  color:#cfeaff;
+  text-decoration:none;
+  font-family:Orbitron;
+  font-size:13px;
+  letter-spacing:2px;
+}
+nav a:hover{color:var(--blue)}
+
+/* HERO */
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:100px 20px 40px;
+}
+header h1{
+  font-family:Cinzel;
+  font-size:52px;
+  letter-spacing:4px;
+}
+header h2{
+  margin-top:10px;
+  font-size:14px;
+  letter-spacing:4px;
+  color:var(--blue);
+}
+
+/* UPDATED SPEECH */
+header p{
+  max-width:960px;
+  margin-top:40px;
+  font-family:Cinzel;
+  font-size:22px;
+  line-height:1.9;
+  letter-spacing:.5px;
+  opacity:.95;
+}
+
+/* GRID */
+section{
+  padding:80px 60px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:36px;
+}
+
+/* CARD */
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(14px);
+  border-radius:20px;
+  padding:22px;
+  text-align:center;
+  transform-style:preserve-3d;
+  transition:.6s;
+  box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+.card:hover{
+  transform:translateY(-14px) rotateX(6deg);
+  box-shadow:0 0 70px rgba(76,195,255,.35);
+}
+
+/* RANK GLOW */
+.rank-Chief\ Of\ Police{box-shadow:0 0 60px gold}
+.rank-Deputy\ Chief{box-shadow:0 0 45px #ffd700aa}
+.rank-Captain{box-shadow:0 0 40px #ffb347}
+.rank-Lieutenant{box-shadow:0 0 35px var(--blue)}
+.rank-Senior\ Lead\ Officer{box-shadow:0 0 32px #6dffb2}
+.rank-Police\ Officer\ II{box-shadow:0 0 30px #9bd0ff}
+.rank-Cadet{box-shadow:0 0 26px #aaa}
+
+/* PHOTO */
+.photo{
+  width:120px;height:120px;
+  border-radius:50%;
+  margin:10px auto 14px;
+  background-size:cover;
+  background-position:center;
+  border:3px solid var(--blue);
+}
+
+/* MEDAL */
+.medal{
+  position:absolute;
+  top:-14px;right:-14px;
+  width:54px;height:54px;
+  background:url("https://i.imgur.com/jJw6z5M.png") center/contain no-repeat;
+}
+
+/* TEXT */
+.name{
+  font-family:Orbitron;
+  font-size:18px;
+}
+.rank{
+  font-size:14px;
+  color:var(--blue);
+}
+.unit{
+  font-size:13px;
+  opacity:.85;
+}
+.badge{
+  margin-top:6px;
+  font-size:12px;
+  opacity:.7;
+}
+.quote{
+  margin-top:14px;
+  font-size:13px;
+  font-style:italic;
+  opacity:.9;
+}
+
+/* FOOTER */
+footer{
+  padding:50px;
+  text-align:center;
+  font-size:12px;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">Welcome</a>
+    <a href="doctrine.html">Doctrine</a>
+    <a href="command.html">Command</a>
+    <a href="officers.html">Officers</a>
+    <a href="recruitment.html">Recruitment</a>
+  </nav>
+  
+
+<header>
+  <h1>THE OFFICERS</h1>
+  <h2>BOBONY CITY POLICE DEPARTMENT</h2>
+  <p>
+    Authority is not granted by rank alone —  
+    it is forged through discipline, restraint, and the willingness  
+    to stand firm when others falter.  
+    <br><br>
+    Every name listed below represents duty over comfort,  
+    order over chaos, and service above self.
+  </p>
+</header>
+
+<section>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer>
+  OFFICIAL BCPD OFFICER DIRECTORY • INTEGRITY • DISCIPLINE • AUTHORITY
+</footer>
+
+<script>
+const officers = [
+{id:100,name:"BIG LAINE",rank:"Chief Of Police",unit:"High Command"},
+{id:201,name:"Leonardo Anderson",rank:"Deputy Chief",unit:"High Command"},
+{id:202,name:"Captain",rank:"Captain",unit:"High Command"},
+{id:205,name:"Lieutenant CPU",rank:"Lieutenant",unit:"CPU"},
+{id:206,name:"Lieutenant DB",rank:"Lieutenant",unit:"Detective Bureau"},
+{id:207,name:"Lieutenant SVU",rank:"Lieutenant",unit:"SVU"},
+{id:400,name:"Driss Charibi",rank:"Lieutenant",unit:"SVU"},
+{id:454,name:"Butika Laasba",rank:"Lieutenant",unit:"CPU"},
+{id:550,name:"Lkhder Bounouwara",rank:"Lieutenant",unit:"Detective Bureau"},
+{id:450,name:"Alvario Carlos",rank:"Senior Lead Officer",unit:"CO Dispatch"},
+{id:451,name:"Biggy Bouzbeta",rank:"Senior Lead Officer",unit:"ASS CO FTO"},
+{id:452,name:"Khokho Bla3",rank:"Senior Lead Officer",unit:"CO MSIU"},
+{id:453,name:"Akimbo Plaza",rank:"Senior Lead Officer",unit:"CO HSIU"},
+{id:551,name:"Hytex Nourino",rank:"Police Officer II",unit:"ASS CO HSIU"},
+{id:552,name:"Bouchta El Fachel",rank:"Police Officer II",unit:"ASS CO MSIU"},
+{id:600,name:"Arrid",rank:"Cadet",unit:"Academy"},
+{id:601,name:"Serghini Mouad",rank:"Cadet",unit:"Academy"},
+{id:602,name:"Pedro Gonzalez",rank:"Cadet",unit:"Academy"},
+{id:603,name:"Sazzad Lvombra",rank:"Cadet",unit:"Academy"},
+{id:625,name:"Unassigned Cadet",rank:"Cadet",unit:"Academy"},
+{id:604,name:"Omega Falkaw",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:605,name:"Ntx Lvombra",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:606,name:"Youness",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:607,name:"Khatyan Ben Abu",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:608,name:"Catalina Martinez",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:609,name:"James Arthur",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:610,name:"Ryllie S Kennedy",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:611,name:"Alluka Laine",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:612,name:"Locco Benhdidan",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:613,name:"Gustavo Fring",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:614,name:"Nabati Nourino",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:615,name:"Alex Diviero",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:616,name:"Soufiane BEN Hdidan",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:617,name:"Bristol Parker",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:618,name:"Ces4r",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:619,name:"ACE Luciano",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:620,name:"Roman Guzman",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:621,name:"Tikhicha",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:622,name:"Par Default",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:623,name:"dib",rank:"Cadet",unit:"Under Supervision / Academy"},
+{id:624,name:"Noureddine Chinwi",rank:"Cadet",unit:"Under Supervision / Academy"}
+];
+
+const grid=document.getElementById("grid");
+
+officers.forEach(o=>{
+  const c=document.createElement("div");
+  c.className=`card rank-${o.rank.replaceAll(" ","\\ ")}`;
+  c.innerHTML=`
+    ${o.rank==="Chief Of Police"?'<div class="medal"></div>':""}
+    <div class="photo" style="background-image:url('photos/${o.id}.jpg')"></div>
+    <div class="name">${o.name}</div>
+    <div class="rank">${o.rank}</div>
+    <div class="unit">${o.unit}</div>
+    <div class="badge">Badge #${o.id}</div>
+    <div class="quote">
+      "Discipline is the quiet strength that keeps order standing."
+    </div>
+  `;
+  grid.appendChild(c);
+});
+</script>
+
+</body>
+</html>
